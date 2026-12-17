@@ -17,20 +17,14 @@
     <!-- Event snippet for whatsapp of mentoring conversion page -->
     <script>
     function gtag_report_whatsapp(url) {
-      var navigated = false;
-      var go = function () {
-        if (navigated) return;
-        navigated = true;
-        window.location = url;
-      };
-      if (typeof gtag === 'function') {
+      // Send the Google Ads conversion (when Google's tag is loaded) without waiting for it;
+      // the link itself always opens right away through its normal href.
+      if (typeof gtag === 'function' && window.google_tag_manager) {
         gtag('event', 'conversion', {
-          'send_to': 'AW-18209679993/T0OFCJ3rmtgcEPnUhutD',
-          'event_callback': go
+          'send_to': 'AW-18209679993/T0OFCJ3rmtgcEPnUhutD'
         });
       }
-      setTimeout(go, 1200);
-      return false;
+      return true;
     }
     </script>
 
@@ -350,8 +344,8 @@
                         <p>כשהארגון מממן את המנטורינג, מגדירים יחד בתחילת הדרך מה רוצים להשיג ומה ישותף עם מי שהזמין את הליווי. תוכן השיחות האישיות נשאר חסוי.</p>
                     </div>
                     <div class="mt-8">
-                        <a href="https://wa.me/972545588641?text=שלום%20בן%2C%20אשמח%20לתאם%20שיחת%20היכרות%20קצרה%20לגבי%20המנטורינג%20הפיננסי."
-                           onclick="return gtag_report_whatsapp('https://wa.me/972545588641?text=שלום%20בן%2C%20אשמח%20לתאם%20שיחת%20היכרות%20קצרה%20לגבי%20המנטורינג%20הפיננסי.');"
+                        <a href="https://wa.me/972545588641?text=שלום%20בן%2C%20אשמח%20לשוחח%20על%20אפשרות%20למנטורינג%20מקצועי%20לאיש%20או%20אשת%20כספים%20בצוות%20שלי."
+                           onclick="return gtag_report_whatsapp('https://wa.me/972545588641?text=שלום%20בן%2C%20אשמח%20לשוחח%20על%20אפשרות%20למנטורינג%20מקצועי%20לאיש%20או%20אשת%20כספים%20בצוות%20שלי.');"
                            class="inline-flex items-center justify-center bg-white text-primary-green border-2 border-primary-green px-7 py-3 rounded-full font-bold hover:bg-primary-green hover:text-white transition-colors gap-2">
                             <i data-lucide="users" class="h-5 w-5"></i>
                             לבדיקת התאמה למישהו בצוות שלי
@@ -817,5 +811,6 @@
             if (chev) chev.style.transform = isOpen ? '' : 'rotate(180deg)';
         });
     </script>
+    <script src="analytics.js" defer></script>
 </body>
 </html>

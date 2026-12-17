@@ -25,6 +25,8 @@
     var ADS_CONVERSION_ID = null; // TODO: replace with real Google Ads label, e.g. 'AW-18209679993/xxxxxxxxxxxx'
 
     function gtag_report_whatsapp(url) {
+      // No Google Ads conversion is set for this page: let the link open right away.
+      if (!ADS_CONVERSION_ID) return true;
       var navigated = false;
       var go = function () {
         if (navigated) return;
@@ -1111,5 +1113,6 @@
             if (chev) chev.style.transform = isOpen ? '' : 'rotate(180deg)';
         });
     </script>
+    <script src="analytics.js" defer></script>
 </body>
 </html>

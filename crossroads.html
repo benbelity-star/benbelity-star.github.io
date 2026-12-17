@@ -25,23 +25,18 @@
       };
 
       function trackAndGo(url, eventName) {
-        var navigated = false;
-        var go = function () {
-          if (navigated) return;
-          navigated = true;
-          window.location = url;
-        };
+        var adsId = ADS_CONVERSION_IDS[eventName];
+        var tagLoaded = typeof gtag === 'function' && !!window.google_tag_manager;
         if (typeof gtag === 'function') {
-          gtag('event', eventName);
-          var adsId = ADS_CONVERSION_IDS[eventName];
-          if (adsId) {
-            gtag('event', 'conversion', { 'send_to': adsId, 'event_callback': go });
-            setTimeout(go, 1200);
-            return false;
-          }
+          // GA4 event (same name as before), routed to GA4 only
+          gtag('event', eventName, { 'send_to': 'G-6JPMQNBQXJ' });
         }
-        setTimeout(go, 300);
-        return false;
+        // Google Ads conversion (existing IDs), sent without waiting for it.
+        if (adsId && tagLoaded) {
+          gtag('event', 'conversion', { 'send_to': adsId });
+        }
+        // The link always opens right away through its normal href.
+        return true;
       }
     </script>
 
@@ -829,5 +824,6 @@
             if (chev) chev.style.transform = isOpen ? '' : 'rotate(180deg)';
         });
     </script>
+    <script src="analytics.js" defer></script>
 </body>
 </html>
